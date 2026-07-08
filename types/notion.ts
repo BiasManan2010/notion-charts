@@ -103,6 +103,13 @@ export interface CheckboxFilterCondition {
   value: boolean;
 }
 
+export interface MultiSelectFilterCondition {
+  propertyId: string;
+  propertyType: "multi_select";
+  operator: SelectFilterOperator;
+  value?: string;
+}
+
 export type FilterCondition =
   | TextFilterCondition
   | NumberFilterCondition
@@ -110,21 +117,53 @@ export type FilterCondition =
   | StatusFilterCondition
   | RelationFilterCondition
   | DateFilterCondition
-  | CheckboxFilterCondition;
+  | CheckboxFilterCondition
+  | MultiSelectFilterCondition;
 
 export interface SeriesConfig {
   yAxisFieldId?: string;
-  aggregation: "count" | "sum" | "avg";
+  aggregation: "count" | "sum" | "avg" | "min" | "max" | "median";
 }
 
 export interface ChartConfig {
   databaseId: string;
   xAxisFieldId: string;
   yAxisFieldId?: string;
-  chartType: "line" | "pie";
-  aggregation: "count" | "sum" | "avg";
+  chartType:
+    | "line"
+    | "bar"
+    | "horizontal_bar"
+    | "area"
+    | "pie"
+    | "donut"
+    | "stacked_bar"
+    | "scatter"
+    | "radar"
+    | "kpi"
+    | "gauge"
+    | "calendar_heatmap"
+    | "table";
+  aggregation: "count" | "sum" | "avg" | "min" | "max" | "median";
   sortOrder?: "asc" | "desc";
   accumulate?: boolean;
   filters?: FilterCondition[];
   series?: SeriesConfig[];
+  dateBucket?: "day" | "week" | "month" | "quarter" | "year";
+  topN?: number;
+  topNGroupRest?: boolean;
+  showLegend?: boolean;
+  legendPosition?: "top" | "bottom" | "right";
+  showDataLabels?: boolean;
+  percentageMode?: boolean;
+  chartTitle?: string;
+  chartSubtitle?: string;
+  colorPalette?: "notion" | "custom";
+  customColors?: string[];
+  theme?: "dark" | "light" | "auto";
+  stackBy?: string;
+  targetValue?: number;
+  comparisonFilter?: FilterCondition[];
+  sortBy?: "label" | "value";
+  multiSelectMode?: "split" | "combine";
+  relationMode?: "first" | "split";
 }

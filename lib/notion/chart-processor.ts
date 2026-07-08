@@ -78,7 +78,7 @@ function groupPagesByXAxis(
   pages: Array<PageObjectResponse>,
   xAxisFieldId: string,
   xAxisFieldType: string,
-  aggregation: "count" | "sum" | "avg",
+  aggregation: string,
   yAxisFieldId?: string
 ): Map<string, number[]> {
   const groupedData = new Map<string, number[]>();
@@ -123,7 +123,7 @@ function groupPagesByXAxis(
 
 function aggregateGroupedData(
   groupedData: Map<string, number[]>,
-  aggregation: "count" | "sum" | "avg"
+  aggregation: string
 ): ChartDataPoint[] {
   return Array.from(groupedData.entries()).map(([name, values]) => {
     let aggregatedValue: number;
@@ -152,7 +152,7 @@ function processDateFields(
   return data;
 }
 
-function getYAxisLabel(aggregation: "count" | "sum" | "avg"): string {
+function getYAxisLabel(aggregation: string): string {
   if (aggregation === "sum") {
     return "Sum";
   }
@@ -166,7 +166,7 @@ export function processNotionDataForChart(
   pages: Array<PageObjectResponse>,
   xAxisFieldId: string,
   xAxisFieldType: string,
-  aggregation: "count" | "sum" | "avg",
+  aggregation: string,
   yAxisFieldId?: string,
   sortOrder: "asc" | "desc" = "asc",
   accumulate: boolean = false
@@ -253,7 +253,7 @@ interface MultiSeriesChartData {
 }
 
 function getSeriesLabel(
-  aggregation: "count" | "sum" | "avg",
+  aggregation: string,
   propertyName?: string
 ): string {
   if (aggregation === "count") return "Count";

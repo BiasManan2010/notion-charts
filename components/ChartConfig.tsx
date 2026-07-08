@@ -46,7 +46,7 @@ interface ChartConfigProps {
 }
 
 interface SeriesFormValues {
-  aggregation: "count" | "sum" | "avg";
+  aggregation: "count" | "sum" | "avg" | "min" | "max" | "median";
   yAxisFieldId: string;
 }
 
@@ -54,8 +54,8 @@ interface FormValues {
   databaseId: string;
   xAxisFieldId: string;
   yAxisFieldId: string;
-  chartType: "line" | "pie";
-  aggregation: "count" | "sum" | "avg";
+  chartType: "line" | "bar" | "horizontal_bar" | "area" | "pie" | "donut" | "stacked_bar" | "scatter" | "radar" | "kpi" | "gauge" | "calendar_heatmap" | "table";
+  aggregation: "count" | "sum" | "avg" | "min" | "max" | "median";
   sortOrder: "asc" | "desc";
   accumulate: boolean;
   filters: FilterCondition[];
@@ -290,7 +290,18 @@ export default function ChartConfig({
                     size="small"
                   >
                     <MenuItem value="line">Line Chart</MenuItem>
+                    <MenuItem value="bar">Bar Chart</MenuItem>
+                    <MenuItem value="horizontal_bar">Horizontal Bar Chart</MenuItem>
+                    <MenuItem value="area">Area Chart</MenuItem>
                     <MenuItem value="pie">Pie Chart</MenuItem>
+                    <MenuItem value="donut">Donut Chart</MenuItem>
+                    <MenuItem value="stacked_bar">Stacked Bar Chart</MenuItem>
+                    <MenuItem value="scatter">Scatter Plot</MenuItem>
+                    <MenuItem value="radar">Radar Chart</MenuItem>
+                    <MenuItem value="kpi">KPI Tile</MenuItem>
+                    <MenuItem value="gauge">Gauge Chart</MenuItem>
+                    <MenuItem value="calendar_heatmap">Calendar Heatmap</MenuItem>
+                    <MenuItem value="table">Data Table</MenuItem>
                   </Select>
                 </FormControl>
               )}
@@ -344,12 +355,14 @@ export default function ChartConfig({
                             <MenuItem value="count">Count</MenuItem>
                             <MenuItem value="sum">Sum</MenuItem>
                             <MenuItem value="avg">Average</MenuItem>
+                            <MenuItem value="min">Minimum</MenuItem>
+                            <MenuItem value="max">Maximum</MenuItem>
+                            <MenuItem value="median">Median</MenuItem>
                           </Select>
                         </FormControl>
                       )}
                     />
-                    {(seriesValues?.[index]?.aggregation === "sum" ||
-                      seriesValues?.[index]?.aggregation === "avg") && (
+                    {(seriesValues?.[index]?.aggregation !== "count") && (
                       <PropertySelect
                         name={`series.${index}.yAxisFieldId`}
                         isLoading={isLoading}
@@ -405,17 +418,20 @@ export default function ChartConfig({
                         <MenuItem value="count">Count</MenuItem>
                         <MenuItem value="sum">Sum</MenuItem>
                         <MenuItem value="avg">Average</MenuItem>
+                        <MenuItem value="min">Minimum</MenuItem>
+                        <MenuItem value="max">Maximum</MenuItem>
+                        <MenuItem value="median">Median</MenuItem>
                       </Select>
                     </FormControl>
                   )}
                 />
 
-                {(aggregation === "sum" || aggregation === "avg") && (
+                {((aggregation as string) !== "count") && (
                   <PropertySelect
                     name="yAxisFieldId"
                     isLoading={isLoading}
                     disabled={!selectedDatabaseId}
-                    required={aggregation === "sum" || aggregation === "avg"}
+                    required={(aggregation as string) !== "count"}
                     properties={numericProperties}
                     label="Y Axis Field (Numeric)"
                     emptyWarningMessage={

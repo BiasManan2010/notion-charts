@@ -60,7 +60,7 @@ export default function DataTable({
           </TableRow>
         </TableHead>
         <TableBody>
-          {data.map((row: any, i) => (
+          {data.map((row: ChartDataPoint | Record<string, string | number>, i) => (
             <TableRow
               key={i}
               sx={{
@@ -70,17 +70,17 @@ export default function DataTable({
               }}
             >
               <TableCell component="th" scope="row" sx={{ color: textColor, borderBottom: `1px solid ${axisColor}` }}>
-                {row.name}
+                {String("name" in row ? row.name : "")}
               </TableCell>
               {isMultiSeries ? (
                 seriesLabels.map((_, seriesIdx) => (
                   <TableCell key={seriesIdx} align="right" sx={{ color: textColor, borderBottom: `1px solid ${axisColor}` }}>
-                    {row[`series_${seriesIdx}`] !== undefined ? row[`series_${seriesIdx}`].toLocaleString() : "-"}
+                    {("series_" + seriesIdx in row) && (row as Record<string, string | number>)[`series_${seriesIdx}`] !== undefined ? ((row as Record<string, string | number>)[`series_${seriesIdx}`]).toLocaleString() : "-"}
                   </TableCell>
                 ))
               ) : (
                 <TableCell align="right" sx={{ color: textColor, borderBottom: `1px solid ${axisColor}` }}>
-                  {row.value !== undefined ? row.value.toLocaleString() : "-"}
+                  {"value" in row && row.value !== undefined ? row.value.toLocaleString() : "-"}
                 </TableCell>
               )}
             </TableRow>

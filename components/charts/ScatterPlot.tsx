@@ -118,7 +118,7 @@ export default function ScatterPlot({
             <Scatter
               key={`series_${index}`}
               name={label}
-              data={data.filter((d: any) => d.series === label)}
+              data={data.filter((d: ChartDataPoint | Record<string, string | number>) => "series" in d && d.series === label)}
               fill={colors[index % colors.length]}
             />
           ))

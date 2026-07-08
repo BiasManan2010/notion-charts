@@ -155,9 +155,9 @@ export default function PieChart({
             contentStyle={tooltipStyle.contentStyle}
             labelStyle={tooltipStyle.labelStyle}
             itemStyle={tooltipStyle.itemStyle}
-            formatter={(value: number, name: string, props: any) => {
+            formatter={(value: number, name: string, props: { payload?: { percent?: number } }) => {
               if (percentageMode) {
-                const percent = props.payload.percent || 0;
+                const percent = props.payload?.percent || 0;
                 return [`${(percent * 100).toFixed(1)}%`, name];
               }
               return [value, name];
